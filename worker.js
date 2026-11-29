@@ -966,7 +966,7 @@ async function handleAdminEmailSettings(request, env, method) {
     return json(422, { message: 'Choose whether password reset email delivery should be enabled.' });
   }
   if (input.enabled && !configured) {
-    return json(503, { message: 'Configure the RESEND_API_KEY secret and RESEND_FROM_EMAIL setting before enabling email delivery.' });
+    return json(503, { message: 'Configure the RESET_KEY secret and RESEND_FROM_EMAIL setting before enabling email delivery.' });
   }
   await env.DB.prepare(
     "INSERT INTO app_settings (setting_key, setting_value, updated_at) VALUES ('password_reset_email_enabled', ?, datetime('now')) ON CONFLICT(setting_key) DO UPDATE SET setting_value = excluded.setting_value, updated_at = datetime('now')",
@@ -977,10 +977,16 @@ async function handleAdminEmailSettings(request, env, method) {
 }
 
 function isResetEmailConfigured(env) {
-  return typeof env.RESEND_API_KEY === 'string'
-    && env.RESEND_API_KEY.trim() !== ''
+  return typeof getResendApiKey(env) === 'string'
+    && getResendApiKey(env).trim() !== ''
     && typeof env.RESEND_FROM_EMAIL === 'string'
     && isEmail(env.RESEND_FROM_EMAIL.trim());
+}
+
+function getResendApiKey(env) {
+  return typeof env.RESET_KEY === 'string' && env.RESET_KEY.trim() !== ''
+    ? env.RESET_KEY
+    : env.RESEND_API_KEY;
 }
 
 async function isResetEmailEnabled(env) {
@@ -1011,7 +1017,7 @@ async function sendPasswordResetEmail(env, recipient, fullName, resetUrl) {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        Authorization: `Bearer ${getResendApiKey(env)}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
