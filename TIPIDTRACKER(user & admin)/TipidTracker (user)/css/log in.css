@@ -1,0 +1,352 @@
+/* =========================
+   GLOBAL STYLES & RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Verdana;
+    background-color: #efeafc;
+    color: #000000;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* MAIN CARD CONTAINER */
+.login-container {
+    background: #dacafc;
+    width: 100%;
+    max-width: 950px;
+    min-height: min(650px, calc(100vh - 40px));
+    border-radius: 28px;
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    box-shadow: 0px 18px 40px rgba(97, 3, 121, 0.12);
+}
+
+/* =========================
+   LEFT SECTION
+========================= */
+.left-section {
+    width: 48%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* WEBNAME HEADER */
+.webname-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    width: 150px;
+    height: 100px;
+    display: flex;
+    margin-right: -55px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.webname-text {
+    display: flex;
+    flex-direction: column;
+}
+   
+.webname-title {
+    font-family: "Times New Roman", Arial;
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.webname-title span {
+    color: #7A539B;
+    font-weight: bold;
+}
+
+.webname-title strong {
+    color: #000000;
+    font-weight: bold;
+}
+
+.webname-subtitle {
+    font-size: 13px;
+    color: #6c3c91;
+    margin-top: 2px;
+}
+
+/* DIVIDER LINE */
+.divider {
+    height: 1px;
+    width: 100%;
+    background-color: #D1C0EA;
+    margin: 14px 0;
+}
+
+/* WELCOME CONTENT */
+.welcome-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #000000;
+}
+
+.welcome-text {
+    font-size: 14px;
+    color: #444444;
+    line-height: 1.4;
+}
+
+/* ILLUSTRATION */
+.illustration-wrapper {
+    width: 100%;
+    max-width: 410px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+}
+
+.illustration-wrapper img {
+    width: auto;
+    max-width: 50%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* FEATURE LIST / TAGS - expense, allowance, and future*/ 
+.feature-list {
+    list-style: none;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #222222;
+    font-weight: 500;
+}
+
+.feature-list .highlight {
+    color: #773ea3;
+    font-weight: bolder;
+}
+
+/* =========================
+   RIGHT SECTION (LOGIN CARD)
+========================= */
+.right-section {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.form-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    color: #000000;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.login-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #000000;
+}
+
+.login-card input[type="email"] {
+    width: 100%;
+    height: 42px;
+    border: 1.5px solid #222222;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 14px;
+    outline: none;
+    background-color: #FFFFFF;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* PASSWORD WRAPPER & EYE ICON STYLES */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input[type="password"],
+.password-wrapper input[type="text"] {
+    width: 100%;
+    height: 42px;
+    border: 1.5px solid #222222;
+    border-radius: 8px;
+    padding: 0 42px 0 12px;
+    font-size: 14px;
+    outline: none;
+    background-color: #FFFFFF;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666666;
+    padding: 0;
+}
+
+.eye-btn:hover {
+    color: #583BB5;
+}
+
+.login-card input[type="email"]:focus,
+.password-wrapper input:focus {
+    border-color: #583BB5;
+    box-shadow: 0 0 0 3px rgba(88, 59, 181, 0.15);
+}
+
+.login-card input::placeholder {
+    color: #888888;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #111111;
+    cursor: pointer;
+}
+
+.remember-me input {
+    width: 13px;
+    height: 13px;
+    margin-top: 1px;
+    transform: translateY(2px);
+    accent-color: #583BB5;
+    flex-shrink: 0;
+}
+
+.forgot-pass {
+    color: #583BB5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.forgot-pass:hover,
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+.btn-login {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: #583BB5;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-login:hover {
+    background: #462CA0;
+}
+
+.login-status {
+    min-height: 18px;
+    margin-top: 12px;
+    color: #5e3a8b;
+    font-size: 13px;
+}
+
+.register-text {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 13px;
+    color: #111111;
+}
+
+.register-text a {
+    color: #583BB5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (min-width: 851px) {
+    body {
+        padding: 25px;
+    }
+
+    .login-container {
+        width: calc(100vw - 50px);
+        max-width: none;
+        height: calc(100vh - 50px);
+        min-height: min(650px, calc(100vh - 50px));
+        border-radius: 24px;
+        padding: 32px 40px;
+        gap: 40px;
+    }
+
+    .left-section {
+        flex: 0 0 44%;
+        width: auto;
+        padding-left: 60px;
+    }
+
+    .right-section {
+        flex: 1;
+        width: auto;
+    }
+
+    .login-card {
+        max-width: 480px;
+    }
+
+}
+

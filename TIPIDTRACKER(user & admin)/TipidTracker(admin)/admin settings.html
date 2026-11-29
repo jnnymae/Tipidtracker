@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e4d9ff">
+  <title>TipidTracker - Admin Settings</title>
+  <link rel="stylesheet" href="css/admin dashboard.css">
+  <link rel="stylesheet" href="css/admin settings.css">
+  <link rel="stylesheet" href="css/admin signout modal.css">
+  <script src="js/admin signout modal.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <a class="brand" href="admin dashboard.html" aria-label="TipidTracker admin dashboard">
+        <img src="../TipidTracker (user)/images/Global images/Website Logo.png" alt="">
+        <span class="brand-copy">
+          <span class="brand-name"><span>Tipid</span>Tracker</span>
+          <span class="brand-tagline">Student Budget Companion</span>
+        </span>
+      </a>
+      <nav class="primary-nav">
+        <a class="nav-link" href="admin dashboard.html">
+          <span class="nav-icon-slot"><img class="dashboard-home-icon" src="images/sidebar icons/Home logo.png" alt=""></span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <span class="nav-icon-slot"><img src="images/sidebar icons/users.png" alt=""></span>
+          <span>Users</span>
+        </a>
+        <a class="nav-link" href="reports.html">
+          <span class="nav-icon-slot"><img src="images/sidebar icons/reports.png" alt=""></span>
+          <span>Reports</span>
+        </a>
+        <a class="nav-link is-active" href="admin settings.html" aria-current="page">
+          <span class="nav-icon-slot"><img src="images/admin setting/settings.png" alt=""></span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <a class="back-to-tipidtracker-link" href="../TipidTracker (user)/dashboard.html">
+        <span class="back-link-arrow" aria-hidden="true">←</span>
+        <span>Back to TipidTracker</span>
+      </a>
+    </aside>
+
+    <main class="admin-settings-content">
+      <header class="page-header">
+        <div>
+          <p class="settings-eyebrow">ADMIN CONTROL CENTER</p>
+          <h1>Settings</h1>
+          <p class="page-subtitle">Manage your admin account and TipidTracker data access.</p>
+        </div>
+      </header>
+
+      <section class="settings-group" aria-labelledby="account-settings-heading">
+        <h2 id="account-settings-heading">Admin Account</h2>
+        <a class="settings-item" href="admin profile.html">
+          <span class="settings-item-icon" aria-hidden="true">
+            <img src="images/admin setting/profile.png" alt="">
+          </span>
+          <span class="settings-item-copy">
+            <strong>Admin profile</strong>
+            <span>View and update your account details, photo, and contact number.</span>
+          </span>
+          <span class="settings-chevron" aria-hidden="true">›</span>
+        </a>
+        <a class="settings-item" href="admin profile.html#password">
+          <span class="settings-item-icon is-security" aria-hidden="true">
+            <img src="images/admin setting/password.png" alt="">
+          </span>
+          <span class="settings-item-copy">
+            <strong>Change password</strong>
+            <span>Update the password used to sign in to the admin account.</span>
+          </span>
+          <span class="settings-chevron" aria-hidden="true">›</span>
+        </a>
+      </section>
+
+      <section class="settings-group" aria-labelledby="platform-access-heading">
+        <h2 id="platform-access-heading">Platform Access</h2>
+        <a class="settings-item" href="users.html">
+          <span class="settings-item-icon" aria-hidden="true">
+            <img src="images/admin setting/users.png" alt="">
+          </span>
+          <span class="settings-item-copy">
+            <strong>Student accounts</strong>
+            <span>Review accounts and activate or suspend student access.</span>
+          </span>
+          <span class="settings-chevron" aria-hidden="true">›</span>
+        </a>
+        <a class="settings-item" href="reports.html">
+          <span class="settings-item-icon" aria-hidden="true">
+            <img src="images/admin setting/reports.png" alt="">
+          </span>
+          <span class="settings-item-copy">
+            <strong>Reports and summaries</strong>
+            <span>Access student budget, expense, and savings reports.</span>
+          </span>
+          <span class="settings-chevron" aria-hidden="true">›</span>
+        </a>
+        <a class="settings-item" href="admin dashboard.html">
+          <span class="settings-item-icon" aria-hidden="true">
+            <img src="images/admin setting/dashboard.png" alt="">
+          </span>
+          <span class="settings-item-copy">
+            <strong>Dashboard overview</strong>
+            <span>View platform totals and recent account activity.</span>
+          </span>
+          <span class="settings-chevron" aria-hidden="true">›</span>
+        </a>
+      </section>
+
+      <section class="settings-group" aria-labelledby="session-settings-heading">
+        <h2 id="session-settings-heading">Account Actions</h2>
+        <a class="settings-item signout-link settings-signout-action" href="admin login.html">
+          <span class="settings-item-icon is-security" aria-hidden="true">
+            <img src="images/admin setting/signout.png" alt="">
+          </span>
+          <span class="settings-item-copy">
+            <strong>Sign out</strong>
+            <span>End your admin session on this device.</span>
+          </span>
+          <span class="settings-chevron" aria-hidden="true">›</span>
+        </a>
+      </section>
+      <footer class="settings-footer">
+        <span>TipidTracker Admin</span>
+        <span>Account settings</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

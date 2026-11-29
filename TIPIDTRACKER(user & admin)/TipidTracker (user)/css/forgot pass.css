@@ -1,0 +1,365 @@
+/* Remove browser defaults and use predictable sizing across the page. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Center the reset layout on a soft background. */
+body {
+  font-family: Arial, Verdana;
+  background-color: #efeafc;
+  color: #000000;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.reset-container {
+    background: #dacafc;
+    width: 100%;
+    max-width: 950px;
+    min-height: min(650px, calc(100vh - 40px));
+    border-radius: 28px;
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    box-shadow: 0px 18px 40px rgba(97, 3, 121, 0.12);
+}
+
+/* Left-side section. */
+.left-section {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo and web name row. */
+.webname-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Size and align the web logo. */
+.logo-icon {
+  width: 150px;
+  height: 100px;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  margin-right: -55px;
+}
+
+/* Keep the logo image within its container. */
+.logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Brand name and subtitle typography. */
+.webname-title {
+  font-family: "Times New Roman", Arial;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.webname-title span {
+  color: #7A539B;
+  font-weight: bold;
+}
+
+.webname-title strong {
+  color: #000000;
+  font-weight: bold;
+}
+
+.webname-subtitle {
+  font-size: 13px;
+  color: #6c3c91;
+  margin-top: 2px;
+}
+
+/* Divider and introductory copy styles. */
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 14px 0;
+  background: #D1C0EA;
+}
+
+.welcome-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #000000;
+}
+
+.welcome-text {
+  font-size: 14px;
+  color: #444444;
+  line-height: 1.4;
+}
+
+/* Keep the password-security illustration centered and contained. */
+.illustration-wrapper {
+  width: 100%;
+  max-width: 410px;
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.illustration-wrapper img {
+  width: auto;
+  max-width: 80%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Right-side form panel positioning. */
+.right-section {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+}
+
+/* White rounded panel containing the reset form. */
+.reset-card {
+  width: 100%;
+  padding: 24px 30px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Form heading, field spacing, and labels. */
+.form-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 18px;
+  color: #000000;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.reset-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #000000;
+}
+
+/* Shared appearance and focus behavior for form inputs. */
+.reset-card input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid #222222;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Position each eye button inside its password input. */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 42px;
+}
+
+/* Show each password rule and highlight it once the rule is satisfied. */
+.password-requirements {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 5px;
+  list-style: none;
+  font-size: 11px;
+}
+
+.password-requirements li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #888888;
+  transition: color 0.2s ease;
+}
+
+.password-requirements li::before {
+  content: "✕";
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.password-requirements li.valid {
+  color: #27ae60;
+}
+
+.password-requirements li.valid::before {
+  content: "✓";
+  color: #27ae60;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #666666;
+  cursor: pointer;
+}
+
+.eye-btn:hover,
+.eye-btn:focus-visible {
+  color: #583bb5;
+}
+
+.reset-card input:focus {
+  border-color: #583bb5;
+  box-shadow: 0 0 0 3px rgba(88, 59, 181, 0.15);
+}
+
+/* Primary reset action and its hover state. */
+.btn-reset {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: #583BB5;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-reset:hover {
+  background: #462CA0;
+}
+
+/* Link back to the login page. */
+.login-text {
+  margin-top: 16px;
+  text-align: center;
+  color: #111111;
+  font-size: 13px;
+}
+
+.login-text a {
+  color: #583BB5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-text a:hover {
+  text-decoration: underline;
+}
+
+.reset-status {
+  margin: 10px 0 0;
+  min-height: 18px;
+  color: #583BB5;
+  font-size: 13px;
+}
+
+.reset-status a {
+  color: #462CA0;
+  font-weight: 700;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Stack the content and tighten spacing on smaller screens. */
+@media (min-width: 851px) {
+  body {
+    padding: 25px;
+  }
+
+  .reset-container {
+    width: calc(100vw - 50px);
+    max-width: none;
+    height: calc(100vh - 50px);
+    min-height: min(650px, calc(100vh - 50px));
+    border-radius: 24px;
+  }
+
+  .reset-container .left-section {
+    padding-left: 60px;
+  }
+
+  .reset-card {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 850px) {
+  .reset-container {
+    flex-direction: column;
+    padding: 25px;
+    gap: 25px;
+    align-items: center;
+    max-width: 620px;
+  }
+
+  .left-section,
+  .right-section {
+    width: 100%;
+  }
+
+  .left-section {
+    align-items: center;
+    text-align: center;
+  }
+
+  .webname-header {
+    justify-content: center;
+  }
+
+  .illustration-wrapper {
+    margin: 15px auto 0;
+  }
+
+  .reset-card {
+    max-width: 520px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 850px) {
+  body {
+    padding: 20px;
+  }
+
+  .reset-container {
+    width: calc(100vw - 40px);
+    max-width: none;
+    height: calc(100vh - 40px);
+    min-height: min(650px, calc(100vh - 40px));
+    overflow-y: auto;
+    border-radius: 24px;
+  }
+}

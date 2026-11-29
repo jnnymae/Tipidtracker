@@ -1,0 +1,197 @@
+/* Keep the confirmation page visually separate from the reset form. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Verdana;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #efeafc;
+  color: #111111;
+  overflow-x: hidden;
+}
+
+.success-container {
+    width: 100%;
+    max-width: 950px;
+    min-height: min(650px, calc(100vh - 40px));
+    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 28px;
+    background: #dacafc;
+    box-shadow: 0px 18px 40px rgba(97, 3, 121, 0.12);
+}
+
+.success-header {
+  width: 100%;
+}
+
+.brand {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand > img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: "Times New Roman", Arial;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.brand-name > span {
+  color: #7a539b;
+  font-weight: bold;
+}
+
+.brand-name strong {
+  color: #000000;
+}
+
+.brand-subtitle {
+  margin-top: 2px;
+  font-size: 10px;
+  color: #6c3c91;
+}
+
+.header-divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 10px;
+  background: #7a539b;
+}
+
+.success-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.success-icon {
+  width: 132px;
+  height: 132px;
+  margin-bottom: 24px;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(122, 83, 155, 0.1);
+}
+
+.success-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.success-content h1 {
+  margin-bottom: 14px;
+  font-size: 30px;
+}
+
+.success-content p {
+  margin-bottom: 18px;
+  color: #444444;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.success-login-btn {
+  width: 390px;
+  max-width: 100%;
+  padding: 13px 20px;
+  border-radius: 4px;
+  background: #603bc3;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.success-login-btn:hover,
+.success-login-btn:focus-visible {
+  background: #462ca0;
+}
+
+@media (min-width: 851px) {
+  body {
+    padding: 25px;
+  }
+
+  .success-container {
+    width: calc(100vw - 50px);
+    max-width: none;
+    height: calc(100vh - 50px);
+    min-height: min(650px, calc(100vh - 50px));
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 850px) {
+  body {
+    padding: 12px;
+  }
+
+  .success-container {
+    padding: 18px 20px 28px;
+  }
+
+  .success-content {
+    padding: 24px 0;
+  }
+
+  .success-icon {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 22px;
+  }
+
+  .success-content h1 {
+    font-size: 24px;
+  }
+
+  .success-content p {
+    font-size: 14px;
+  }
+
+  .success-login-btn {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 850px) {
+  body {
+    padding: 20px;
+  }
+
+  .success-container {
+    width: calc(100vw - 40px);
+    max-width: none;
+    height: calc(100vh - 40px);
+    min-height: min(650px, calc(100vh - 40px));
+    overflow-y: auto;
+    border-radius: 24px;
+  }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e4d9ff">
+  <title>TipidTracker - Student Details</title>
+  <link rel="stylesheet" href="css/admin dashboard.css">
+  <link rel="stylesheet" href="css/student details.css">
+  <link rel="stylesheet" href="css/admin signout modal.css">
+  <script src="js/admin-db-sync.js" defer></script>
+  <script src="js/admin-data-loader.js" data-page="js/student details.js" defer></script>
+  <script src="js/admin signout modal.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <a class="brand" href="admin dashboard.html" aria-label="TipidTracker admin dashboard">
+        <img src="../TipidTracker (user)/images/Global images/Website Logo.png" alt="">
+        <span class="brand-copy">
+          <span class="brand-name"><span>Tipid</span>Tracker</span>
+          <span class="brand-tagline">Student Budget Companion</span>
+        </span>
+      </a>
+      <nav class="primary-nav">
+        <a class="nav-link" href="admin dashboard.html"><span class="nav-icon-slot"><img src="images/sidebar icons/Home logo.png" alt=""></span><span>Dashboard</span></a>
+        <a class="nav-link is-active" href="users.html" aria-current="page"><span class="nav-icon-slot"><img src="images/sidebar icons/users.png" alt=""></span><span>Users</span></a>
+        <a class="nav-link" href="reports.html"><span class="nav-icon-slot"><img src="images/sidebar icons/reports.png" alt=""></span><span>Reports</span></a>
+        <a class="nav-link" href="admin settings.html"><span class="nav-icon-slot"><img src="images/admin setting/settings.png" alt=""></span><span>Settings</span></a>
+      </nav>
+      <a class="back-to-tipidtracker-link" href="../TipidTracker (user)/dashboard.html"><span class="back-link-arrow" aria-hidden="true">←</span><span>Back to TipidTracker</span></a>
+    </aside>
+
+    <main class="dashboard-content student-content">
+      <header class="student-header">
+        <div>
+          <h1>Student Details</h1>
+          <p class="page-subtitle">View a student’s budget, expenses and savings</p>
+        </div>
+        <a class="back-link" href="users.html">← Back to Users</a>
+      </header>
+
+      <p class="details-error" id="detailsError" role="alert" hidden></p>
+
+      <div class="student-details-content" id="studentDetailsContent" hidden>
+        <section class="student-profile" aria-label="Student account">
+          <div class="student-identity">
+            <div class="student-avatar">
+              <img id="studentProfileImage" src="images/sidebar icons/profile.png" data-default-src="images/sidebar icons/profile.png" alt="">
+            </div>
+            <div class="student-copy">
+              <h2 id="studentName"></h2>
+              <p id="studentEmail"></p>
+              <p class="joined-date">Joined <time id="studentJoined"></time></p>
+            </div>
+            <span class="user-status" id="studentStatus"></span>
+          </div>
+          <div class="account-actions">
+            <button type="button" class="user-action user-action-suspend" id="toggleSuspension"></button>
+            <button type="button" class="user-action user-action-delete" id="deleteStudent" hidden>Delete duplicate</button>
+          </div>
+        </section>
+
+        <section class="student-summary" aria-label="Student budget summary">
+          <article class="student-summary-card">
+            <h2>Allowance</h2>
+            <p id="studentAllowance">₱0.00</p>
+          </article>
+          <article class="student-summary-card">
+            <h2>Total Expense</h2>
+            <p id="studentExpensesTotal">₱0.00</p>
+          </article>
+          <article class="student-summary-card">
+            <h2>Savings</h2>
+            <p id="studentSavingsTotal">₱0.00</p>
+          </article>
+          <article class="student-summary-card">
+            <h2>Remaining Balance</h2>
+            <p id="studentRemaining">₱0.00</p>
+          </article>
+        </section>
+
+        <div class="student-data-grid">
+          <section class="student-panel expenses-panel" aria-labelledby="recentExpensesTitle">
+            <h2 id="recentExpensesTitle">Recent Expenses</h2>
+            <div class="student-table-wrap">
+              <table class="student-table">
+                <thead>
+                  <tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Category</th><th scope="col">Amount</th></tr>
+                </thead>
+                <tbody id="studentExpenseRows"></tbody>
+              </table>
+            </div>
+            <p class="empty-panel-message" id="noExpenses" hidden>No expenses to show.</p>
+            <p class="expense-total"><strong>Total expense:</strong><strong id="studentExpenseFooter">₱0.00</strong></p>
+          </section>
+
+          <section class="student-panel goals-panel" aria-labelledby="savingsGoalsTitle">
+            <h2 id="savingsGoalsTitle">Savings Goals</h2>
+            <div class="student-goals" id="studentGoals"></div>
+            <p class="empty-panel-message" id="noGoals" hidden>No saving goals yet.</p>
+            <p class="read-only-note">Admin view is read-only.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
