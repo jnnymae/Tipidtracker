@@ -29,17 +29,6 @@ try {
     $stmt = $pdo->prepare('SELECT id, full_name, email, password_hash, status FROM accounts WHERE email = :email AND role = \'admin\' LIMIT 1');
     $stmt->execute([':email' => $email]);
     $admin = $stmt->fetch();
-    // Preserve the demo admin already supplied by the original app, but store
-    // it as a real, hashed account the first time it is used.
-    if (!$admin && $email === 'admin@tipidtracker.edu' && $password === 'Admin123!') {
-        $adminCount = (int) $pdo->query("SELECT COUNT(*) FROM accounts WHERE role = 'admin'")->fetchColumn();
-        if ($adminCount === 0) {
-            $create = $pdo->prepare("INSERT INTO accounts (full_name, email, password_hash, role, status) VALUES (?, ?, ?, 'admin', 'active')");
-            $create->execute(['TipidTracker Admin', $email, password_hash($password, PASSWORD_DEFAULT)]);
-            $stmt->execute([':email' => $email]);
-            $admin = $stmt->fetch();
-        }
-    }
     if (!$admin || !password_verify($password, $admin['password_hash'])) {
         adminLoginRespond(401, ['message' => 'Incorrect admin email or password. Ensure your admin account exists in the accounts table.']);
     }

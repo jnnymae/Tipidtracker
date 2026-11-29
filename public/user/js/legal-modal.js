@@ -2,7 +2,7 @@ const legalPolicies = {
   terms: {
     title: "Terms & Conditions",
     updated: "Last updated 29 November 2026",
-    introduction: "By creating an account or using TipidTracker, you agree to these terms. If you do not agree, do not register or continue using the app. TipidTracker is operated by [name of the person or school operating TipidTracker], which is responsible for the accounts and records kept in it.",
+    introduction: "By creating an account or using TipidTracker, you agree to these terms. If you do not agree, do not register or continue using the app. TipidTracker is managed by its project administrators, who are responsible for the accounts and records kept in it.",
     sections: [
       {
         heading: "Who may use TipidTracker",
@@ -68,7 +68,7 @@ const legalPolicies = {
   privacy: {
     title: "Privacy Policy",
     updated: "Last updated 29 November 2026",
-    introduction: "This Privacy Policy explains what TipidTracker collects, where that information is stored, who can see it, and how you can ask for it to be corrected or deleted. TipidTracker is operated by [name of the person or school operating TipidTracker]. It is written for users in the Philippines and refers to your rights under the Data Privacy Act of 2012 (Republic Act No. 10173).",
+    introduction: "This Privacy Policy explains what TipidTracker collects, where that information is stored, who can see it, and how you can ask for it to be corrected or deleted. TipidTracker is managed by its project administrators. This policy is written for users in the Philippines and refers to your rights under the Data Privacy Act of 2012 (Republic Act No. 10173).",
     sections: [
       {
         heading: "What information is collected",

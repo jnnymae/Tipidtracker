@@ -16,7 +16,6 @@ const PASSWORD_ITERATIONS = 100000;
 const SPECIAL_CHARACTERS = '!@#$%^&*(),.?":{}|<>_-+=/[]~`';
 const MAX_IMAGE_DATA_URL_BYTES = 1_900_000;
 const BUDGET_PERIODS = ['daily', 'weekly', 'monthly'];
-const DEMO_ADMIN = { email: 'admin@tipidtracker.edu', password: 'Admin123!', fullName: 'TipidTracker Admin' };
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS accounts (
@@ -82,6 +81,11 @@ const SCHEMA = [
     expires_at TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions (expires_at)`,
+  `CREATE TABLE IF NOT EXISTS app_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
 ];
 
 let schemaReady;
@@ -123,15 +127,9 @@ function ensureSchema(env) {
 
 async function initializeDatabase(env) {
   await env.DB.batch(SCHEMA.map((statement) => env.DB.prepare(statement)));
-  const adminCount = await env.DB.prepare("SELECT COUNT(*) AS count FROM accounts WHERE role = 'admin'").first();
-  if (!adminCount || Number(adminCount.count) === 0) {
-    // Same demo administrator the PHP version created on first admin login.
-    await env.DB.prepare(
-      "INSERT OR IGNORE INTO accounts (full_name, email, password_hash, role, status) VALUES (?, ?, ?, 'admin', 'active')",
-    )
-      .bind(DEMO_ADMIN.fullName, DEMO_ADMIN.email, await hashPassword(DEMO_ADMIN.password))
-      .run();
-  }
+  await env.DB.prepare(
+    "DELETE FROM accounts WHERE email = 'admin@tipidtracker.edu' AND role = 'admin'",
+  ).run();
 }
 
 /* ----------------------------------------------------------------- routing */
@@ -168,7 +166,9 @@ async function routeApi(request, env, url, path) {
     case '/api/admin-change-password.php':
       return handleAdminChangePassword(request, env, method);
     case '/api/admin-password-reset.php':
-      return handleAdminPasswordReset(request, env, method);
+      return handleAdminPasswordReset(request, env, method, url);
+    case '/api/admin-email-settings.php':
+      return handleAdminEmailSettings(request, env, method);
     case '/api/test-db.php':
       return handleTestDatabase(env);
     default:
@@ -593,17 +593,20 @@ async function handleUserPasswordReset(request, env, method) {
   const action = typeof input.action === 'string' ? input.action : '';
 
   if (action === 'request') {
+    if (!(await isResetEmailEnabled(env)) || !isResetEmailConfigured(env)) {
+      return json(503, { message: 'Password reset email is unavailable. Ask the administrator to configure and enable email delivery.' });
+    }
     const email = String(input.email ?? '').trim().toLowerCase();
     if (!isEmail(email)) {
       return json(422, { message: 'Enter a valid email address.' });
     }
     const account = await env.DB.prepare(
-      "SELECT id FROM accounts WHERE email = ? AND role = 'user' AND status = 'active'",
+      "SELECT id, full_name FROM accounts WHERE email = ? AND role = 'user' AND status = 'active'",
     )
       .bind(email)
       .first();
     if (!account) {
-      return json(404, { message: 'No active user account was found for this email.' });
+      return json(200, { message: 'If that active account exists, a password reset email has been sent.' });
     }
     const token = randomHex(32);
     await env.DB.prepare(
@@ -611,10 +614,14 @@ async function handleUserPasswordReset(request, env, method) {
     )
       .bind(await sha256Hex(token), expiresAt(30), Number(account.id))
       .run();
-    return json(200, {
-      message: 'Demo confirmation link created. Open the link below to continue.',
-      token,
-    });
+    const resetUrl = new URL('/user/forgot-pass.html', request.url);
+    resetUrl.searchParams.set('token', token);
+    const delivered = await sendPasswordResetEmail(env, email, account.full_name, resetUrl.toString());
+    if (!delivered) {
+      await clearResetToken(env, Number(account.id));
+      return json(502, { message: 'Could not send the reset email. Check Resend configuration and try again.' });
+    }
+    return json(200, { message: 'If that active account exists, a password reset email has been sent.' });
   }
 
   const token = typeof input.token === 'string' ? input.token : '';
@@ -661,23 +668,6 @@ async function handleAdminLogin(request, env, url, method) {
   )
     .bind(email)
     .first();
-
-  // Keep the demo administrator the original app shipped with, created on first use.
-  if (!admin && email === DEMO_ADMIN.email && password === DEMO_ADMIN.password) {
-    const adminCount = await env.DB.prepare("SELECT COUNT(*) AS count FROM accounts WHERE role = 'admin'").first();
-    if (!adminCount || Number(adminCount.count) === 0) {
-      await env.DB.prepare(
-        "INSERT OR IGNORE INTO accounts (full_name, email, password_hash, role, status) VALUES (?, ?, ?, 'admin', 'active')",
-      )
-        .bind(DEMO_ADMIN.fullName, email, await hashPassword(password))
-        .run();
-      admin = await env.DB.prepare(
-        "SELECT id, full_name, email, password_hash, status FROM accounts WHERE email = ? AND role = 'admin' LIMIT 1",
-      )
-        .bind(email)
-        .first();
-    }
-  }
 
   if (!admin || !(await verifyPassword(password, admin.password_hash))) {
     return json(401, {
@@ -886,7 +876,7 @@ async function handleAdminChangePassword(request, env, method) {
   return json(200, { message: 'Password changed successfully.' });
 }
 
-async function handleAdminPasswordReset(request, env, method) {
+async function handleAdminPasswordReset(request, env, method, url) {
   if (method !== 'POST') return methodNotAllowed();
 
   const input = await readJson(request);
@@ -896,10 +886,32 @@ async function handleAdminPasswordReset(request, env, method) {
   const action = typeof input.action === 'string' ? input.action : '';
 
   if (action === 'request') {
-    return json(503, {
-      message:
-        'Admin email reset is unavailable because email delivery is not configured. Ask another admin for help.',
-    });
+    if (!(await isResetEmailEnabled(env)) || !isResetEmailConfigured(env)) {
+      return json(503, { message: 'Admin password reset email is unavailable. Ask an administrator to configure and enable email delivery.' });
+    }
+    const email = String(input.email ?? '').trim().toLowerCase();
+    if (!isEmail(email)) return json(422, { message: 'Enter a valid admin email address.' });
+    const adminForReset = await env.DB.prepare(
+      "SELECT id, full_name FROM accounts WHERE email = ? AND role = 'admin' AND status = 'active' LIMIT 1",
+    )
+      .bind(email)
+      .first();
+    if (!adminForReset) return json(200, { message: 'If that active admin account exists, a reset email has been sent.' });
+
+    const resetToken = randomHex(32);
+    await env.DB.prepare(
+      'UPDATE accounts SET password_reset_token_hash = ?, password_reset_expires_at = ? WHERE id = ?',
+    )
+      .bind(await sha256Hex(resetToken), expiresAt(30), Number(adminForReset.id))
+      .run();
+    const resetUrl = new URL('/admin/admin-forgot-password.html', url.origin);
+    resetUrl.searchParams.set('token', resetToken);
+    const delivered = await sendPasswordResetEmail(env, email, adminForReset.full_name, resetUrl.toString());
+    if (!delivered) {
+      await clearResetToken(env, Number(adminForReset.id));
+      return json(502, { message: 'Could not send the reset email. Check Resend configuration and try again.' });
+    }
+    return json(200, { message: 'If that active admin account exists, a reset email has been sent.' });
   }
 
   const token = typeof input.token === 'string' ? input.token : '';
@@ -929,6 +941,96 @@ async function handleAdminPasswordReset(request, env, method) {
     .bind(await hashPassword(password), Number(admin.id))
     .run();
   return json(200, { message: 'Password reset successfully. Redirecting to admin login...' });
+}
+
+async function handleAdminEmailSettings(request, env, method) {
+  const session = await getSession(request, env);
+  if (!session?.admin_account_id) {
+    return json(401, { message: 'Please log in to the admin account again.' });
+  }
+  const admin = await env.DB.prepare(
+    "SELECT id FROM accounts WHERE id = ? AND role = 'admin' AND status = 'active'",
+  )
+    .bind(Number(session.admin_account_id))
+    .first();
+  if (!admin) return json(401, { message: 'Admin access is unavailable. Please log in again.' });
+
+  const configured = isResetEmailConfigured(env);
+  if (method === 'GET') {
+    return json(200, { enabled: await isResetEmailEnabled(env), configured });
+  }
+  if (method !== 'POST') return methodNotAllowed();
+
+  const input = await readJson(request);
+  if (typeof input?.enabled !== 'boolean') {
+    return json(422, { message: 'Choose whether password reset email delivery should be enabled.' });
+  }
+  if (input.enabled && !configured) {
+    return json(503, { message: 'Configure the RESEND_API_KEY secret and RESEND_FROM_EMAIL setting before enabling email delivery.' });
+  }
+  await env.DB.prepare(
+    "INSERT INTO app_settings (setting_key, setting_value, updated_at) VALUES ('password_reset_email_enabled', ?, datetime('now')) ON CONFLICT(setting_key) DO UPDATE SET setting_value = excluded.setting_value, updated_at = datetime('now')",
+  )
+    .bind(input.enabled ? '1' : '0')
+    .run();
+  return json(200, { enabled: input.enabled, configured });
+}
+
+function isResetEmailConfigured(env) {
+  return typeof env.RESEND_API_KEY === 'string'
+    && env.RESEND_API_KEY.trim() !== ''
+    && typeof env.RESEND_FROM_EMAIL === 'string'
+    && isEmail(env.RESEND_FROM_EMAIL.trim());
+}
+
+async function isResetEmailEnabled(env) {
+  const setting = await env.DB.prepare(
+    "SELECT setting_value FROM app_settings WHERE setting_key = 'password_reset_email_enabled' LIMIT 1",
+  ).first();
+  return setting?.setting_value === '1';
+}
+
+async function clearResetToken(env, accountId) {
+  await env.DB.prepare(
+    'UPDATE accounts SET password_reset_token_hash = NULL, password_reset_expires_at = NULL WHERE id = ?',
+  )
+    .bind(accountId)
+    .run();
+}
+
+async function sendPasswordResetEmail(env, recipient, fullName, resetUrl) {
+  if (!isResetEmailConfigured(env)) return false;
+  const displayName = String(fullName || 'there');
+  const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
+  const safeName = escapeHtml(displayName);
+  const safeUrl = escapeHtml(resetUrl);
+
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: `TipidTracker <${env.RESEND_FROM_EMAIL.trim()}>`,
+        to: [recipient],
+        subject: 'Reset your TipidTracker password',
+        html: `<p>Hi ${safeName},</p><p>Use the link below to reset your TipidTracker password. It expires in 30 minutes and can only be used once.</p><p><a href="${safeUrl}">Reset password</a></p><p>If you did not request this, you can ignore this email.</p>`,
+        text: `Hi ${displayName},\n\nReset your TipidTracker password using this link (expires in 30 minutes):\n${resetUrl}\n\nIf you did not request this, ignore this email.`,
+      }),
+    });
+    if (!response.ok) {
+      console.error('[tipidtracker] Resend request failed:', response.status, await response.text());
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error('[tipidtracker] Resend request failed:', error);
+    return false;
+  }
 }
 
 async function handleTestDatabase(env) {
