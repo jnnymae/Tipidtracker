@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e4d9ff">
+  <title>TipidTracker - Manage Users</title>
+  <link rel="stylesheet" href="css/admin-dashboard.css">
+  <link rel="stylesheet" href="css/users.css">
+  <link rel="stylesheet" href="css/admin-signout-modal.css">
+  <script src="js/admin-db-sync.js" defer></script>
+  <script src="js/admin-data-loader.js" data-page="js/users.js" defer></script>
+  <script src="js/admin-signout-modal.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <a class="brand" href="admin-dashboard.html" aria-label="TipidTracker admin dashboard">
+        <img src="../user/images/Global images/Website Logo.png" alt="">
+        <span class="brand-copy">
+          <span class="brand-name"><span>Tipid</span>Tracker</span>
+          <span class="brand-tagline">Student Budget Companion</span>
+        </span>
+      </a>
+      <nav class="primary-nav">
+        <a class="nav-link" href="admin-dashboard.html"><span class="nav-icon-slot"><img src="images/sidebar icons/Home logo.png" alt=""></span><span>Dashboard</span></a>
+        <a class="nav-link is-active" href="users.html" aria-current="page"><span class="nav-icon-slot"><img src="images/sidebar icons/users.png" alt=""></span><span>Users</span></a>
+        <a class="nav-link" href="reports.html"><span class="nav-icon-slot"><img src="images/sidebar icons/reports.png" alt=""></span><span>Reports</span></a>
+        <a class="nav-link" href="admin-settings.html"><span class="nav-icon-slot"><img src="images/admin setting/settings.png" alt=""></span><span>Settings</span></a>
+      </nav>
+      <a class="back-to-tipidtracker-link" href="../user/dashboard.html"><span class="back-link-arrow" aria-hidden="true">←</span><span>Back to TipidTracker</span></a>
+    </aside>
+
+    <main class="dashboard-content users-content">
+      <header class="users-header">
+        <div>
+          <h1>Users</h1>
+          <p class="page-subtitle">Manage student accounts</p>
+        </div>
+      </header>
+
+      <section class="users-manager" aria-label="Student accounts">
+        <div class="user-filters">
+          <label class="search-field">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="visually-hidden">Search by name or email</span>
+            <input id="userSearch" type="search" placeholder="Search by name or email" autocomplete="off">
+          </label>
+          <label class="status-filter">
+            <span class="visually-hidden">Filter by account status</span>
+            <select id="statusFilter">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="users-table-wrap">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Date joined</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+          <p class="users-empty" id="usersEmpty" hidden>No users match your search.</p>
+        </div>
+
+        <footer class="users-footer">
+          <p class="total-users"><strong>Total users:</strong> <span id="totalUsers">0</span></p>
+          <nav class="pagination" aria-label="User list pages">
+            <span id="pageIndicator" aria-live="polite">Page 1 of 1</span>
+            <button type="button" id="previousPage" aria-label="Previous page">‹ Prev</button>
+            <button type="button" id="nextPage" aria-label="Next page">Next ›</button>
+          </nav>
+        </footer>
+        <p class="users-tip">Tip: Select “View” to see a student’s budget, expenses, and savings.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e4d9ff">
+  <title>TipidTracker - Reports</title>
+  <link rel="stylesheet" href="css/admin-dashboard.css">
+  <link rel="stylesheet" href="css/reports.css">
+  <link rel="stylesheet" href="css/admin-signout-modal.css">
+  <script src="js/admin-db-sync.js" defer></script>
+  <script src="js/admin-data-loader.js" data-page="js/reports.js" defer></script>
+  <script src="js/admin-signout-modal.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <a class="brand" href="admin-dashboard.html" aria-label="TipidTracker admin dashboard">
+        <img src="../user/images/Global images/Website Logo.png" alt="">
+        <span class="brand-copy">
+          <span class="brand-name"><span>Tipid</span>Tracker</span>
+          <span class="brand-tagline">Student Budget Companion</span>
+        </span>
+      </a>
+      <nav class="primary-nav">
+        <a class="nav-link" href="admin-dashboard.html"><span class="nav-icon-slot"><img class="dashboard-home-icon" src="images/sidebar icons/Home logo.png" alt=""></span><span>Dashboard</span></a>
+        <a class="nav-link" href="users.html"><span class="nav-icon-slot"><img src="images/sidebar icons/users.png" alt=""></span><span>Users</span></a>
+        <a class="nav-link is-active" href="reports.html" aria-current="page"><span class="nav-icon-slot"><img src="images/sidebar icons/reports.png" alt=""></span><span>Reports</span></a>
+        <a class="nav-link" href="admin-settings.html"><span class="nav-icon-slot"><img src="images/admin setting/settings.png" alt=""></span><span>Settings</span></a>
+      </nav>
+      <a class="back-to-tipidtracker-link" href="../user/dashboard.html"><span class="back-link-arrow" aria-hidden="true">←</span><span>Back to TipidTracker</span></a>
+    </aside>
+
+    <main class="dashboard-content reports-content">
+      <header class="reports-header">
+        <div>
+          <h1>Reports</h1>
+          <p class="page-subtitle">Review platform-wide spending and savings</p>
+        </div>
+        <time class="date-badge" id="reportDate" aria-label="Today's date"></time>
+      </header>
+
+      <section class="report-controls" aria-label="Report filters and exports">
+        <div class="report-filters">
+          <label>
+            <span class="visually-hidden">Report period</span>
+            <select id="reportPeriod">
+              <option value="this-month">This Month</option>
+              <option value="last-month">Last Month</option>
+              <option value="this-year">This Year</option>
+              <option value="all-time">All Time</option>
+            </select>
+          </label>
+          <label>
+            <span class="visually-hidden">Expense category</span>
+            <select id="reportCategory">
+              <option value="all">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Transport">Transport</option>
+              <option value="School">School</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+        <div class="report-export">
+          <button type="button" class="export-button export-pdf" id="exportPdf">Export PDF</button>
+          <button type="button" class="export-button export-csv" id="exportCsv">Export CSV</button>
+        </div>
+      </section>
+
+      <p class="report-error" id="reportError" role="alert" hidden></p>
+
+      <section class="report-summary-grid" aria-label="Report totals">
+        <article class="report-summary-card">
+          <h2>Total Expenses</h2>
+          <p class="report-summary-value" id="totalExpenses">₱0.00</p>
+        </article>
+        <article class="report-summary-card">
+          <h2>Total Savings</h2>
+          <p class="report-summary-value" id="totalSavings">₱0.00</p>
+        </article>
+        <article class="report-summary-card">
+          <h2>Avg. Spend / Student</h2>
+          <p class="report-summary-value" id="averageExpenses">₱0.00</p>
+        </article>
+        <article class="report-summary-card">
+          <h2>Avg. Savings / Student</h2>
+          <p class="report-summary-value" id="averageSavings">₱0.00</p>
+        </article>
+      </section>
+
+      <div class="reports-grid">
+        <section class="report-panel category-report-panel" aria-labelledby="categoryReportTitle">
+          <div class="report-panel-heading">
+            <h2 id="categoryReportTitle">Spending by Category</h2>
+            <span id="categoryPeriodLabel"></span>
+          </div>
+          <div class="report-category-list" id="categoryList"></div>
+          <p class="report-empty" id="categoryEmpty" hidden>No expenses recorded for this selection.</p>
+        </section>
+
+        <section class="report-panel trend-report-panel" aria-labelledby="trendReportTitle">
+          <div class="report-panel-heading">
+            <h2 id="trendReportTitle">Monthly Trend (₱)</h2>
+            <div class="trend-legend" aria-label="Chart legend">
+              <span><i class="legend-expenses"></i>Expenses</span>
+              <span><i class="legend-savings"></i>Savings</span>
+            </div>
+          </div>
+          <svg id="trendChart" viewBox="0 0 640 300" role="img" aria-label="Monthly expenses and savings for the last four months"></svg>
+          <p class="chart-note">Trend shows the last four months; category selection applies to expenses.</p>
+        </section>
+      </div>
+
+      <section class="report-panel near-limit-panel" aria-labelledby="nearLimitTitle">
+        <div class="report-panel-heading">
+          <div>
+            <h2 id="nearLimitTitle">Students Near or Over Budget Limit</h2>
+            <p class="panel-note">Shows all students using at least 80% of their allowance, including expenses and savings. Near-limit is 80–99%; over-budget is 100% or more.</p>
+          </div>
+        </div>
+        <div class="near-limit-table-wrap">
+          <table class="near-limit-table">
+            <thead>
+              <tr><th scope="col">Name</th><th scope="col">Budget Used</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody id="nearLimitRows"></tbody>
+          </table>
+        </div>
+        <p class="report-empty" id="nearLimitEmpty" hidden>No students are near or over their budget limit.</p>
+      </section>
+
+      <p class="report-footnote" id="reportFootnote"></p>
+    </main>
+  </div>
+</body>
+</html>
