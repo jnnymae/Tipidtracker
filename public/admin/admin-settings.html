@@ -111,6 +111,23 @@
         </a>
       </section>
 
+      <section class="settings-group" aria-labelledby="email-settings-heading">
+        <h2 id="email-settings-heading">Password Reset Emails</h2>
+        <div class="settings-item email-delivery-setting">
+          <span class="settings-item-icon is-security" aria-hidden="true">✉</span>
+          <span class="settings-item-copy">
+            <strong>Email delivery</strong>
+            <span id="emailDeliveryHelp">Allow password reset links to be sent by email.</span>
+            <span id="emailDeliveryStatus" class="email-delivery-status" role="status" aria-live="polite">Loading email settings…</span>
+          </span>
+          <label class="settings-switch" for="emailDeliveryEnabled">
+            <span class="sr-only">Enable password reset email delivery</span>
+            <input id="emailDeliveryEnabled" type="checkbox" disabled>
+            <span class="settings-switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+      </section>
+
       <section class="settings-group" aria-labelledby="session-settings-heading">
         <h2 id="session-settings-heading">Account Actions</h2>
         <a class="settings-item signout-link settings-signout-action" href="admin-login.html">
@@ -130,5 +147,6 @@
       </footer>
     </main>
   </div>
+  <script src="js/admin email settings.js" defer></script>
 </body>
 </html>

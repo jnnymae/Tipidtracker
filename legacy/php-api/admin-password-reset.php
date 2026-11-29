@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/reset-email.php';
 header('Content-Type: application/json; charset=utf-8');
 
 function resetRespond(int $status, array $data): never
@@ -32,7 +33,28 @@ $action = $input['action'] ?? '';
 try {
     $pdo = getDatabaseConnection();
     if ($action === 'request') {
-        resetRespond(503, ['message' => 'Admin email reset is unavailable because email delivery is not configured. Create the admin account in phpMyAdmin or ask another admin for help.']);
+        if (!resetEmailIsEnabled($pdo) || !resetEmailIsConfigured() || !function_exists('curl_init')) {
+            resetRespond(503, ['message' => 'Admin password reset email is unavailable. Ask an administrator to configure and enable email delivery.']);
+        }
+        $email = strtolower(trim((string) ($input['email'] ?? '')));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            resetRespond(422, ['message' => 'Enter a valid admin email address.']);
+        }
+        $find = $pdo->prepare("SELECT id, full_name FROM accounts WHERE email = ? AND role = 'admin' AND status = 'active' LIMIT 1");
+        $find->execute([$email]);
+        $adminForReset = $find->fetch();
+        if (!$adminForReset) resetRespond(200, ['message' => 'If that active admin account exists, a reset email has been sent.']);
+
+        $token = bin2hex(random_bytes(32));
+        $save = $pdo->prepare('UPDATE accounts SET password_reset_token_hash = ?, password_reset_expires_at = DATE_ADD(NOW(), INTERVAL 30 MINUTE) WHERE id = ?');
+        $save->execute([hash('sha256', $token), $adminForReset['id']]);
+        $url = resetEmailPageUrl('/TipidTracker(admin)/admin%20forgot%20password.html', $token);
+        if (!sendPasswordResetEmail($email, (string) $adminForReset['full_name'], $url)) {
+            $clear = $pdo->prepare('UPDATE accounts SET password_reset_token_hash = NULL, password_reset_expires_at = NULL WHERE id = ?');
+            $clear->execute([$adminForReset['id']]);
+            resetRespond(502, ['message' => 'Could not send the reset email. Check the Resend key, sender domain, and server logs, then try again.']);
+        }
+        resetRespond(200, ['message' => 'If that active admin account exists, a reset email has been sent.']);
     }
 
     $token = (string) ($input['token'] ?? '');

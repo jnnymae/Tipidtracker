@@ -53,16 +53,10 @@ newPasswordInput.addEventListener('input', () => {
 sendConfirmationButton.addEventListener('click', async () => {
   if (!emailInput.reportValidity()) return;
   sendConfirmationButton.disabled = true;
-  setStatus('Creating a password reset link...');
+  setStatus('Sending a password reset email...');
   try {
     const result = await sendResetRequest('request', { email: emailInput.value.trim().toLowerCase() });
-    const confirmationUrl = new URL(window.location.href);
-    confirmationUrl.search = '';
-    confirmationUrl.searchParams.set('token', result.token);
-    const link = document.createElement('a');
-    link.href = confirmationUrl.href;
-    link.textContent = 'Open confirmation link';
-    resetStatus.replaceChildren(document.createTextNode(`${result.message} `), link);
+    setStatus(result.message || 'If that active account exists, a password reset email has been sent.');
   } catch (error) {
     setStatus(error.message || 'The password reset link could not be created. Please try again.');
   } finally {

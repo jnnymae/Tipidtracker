@@ -247,9 +247,15 @@ function createRegistrationRow(user) {
     </div>
     <div class="registration-actions">
       <span class="status-pill ${status === "Active" ? "status-active" : "status-suspended"}">${status}</span>
-      <a class="view-student" href="#">View Student</a>
+      <a class="view-student">View Student</a>
     </div>
   `;
+
+  const viewLink = row.querySelector(".view-student");
+  const detailsUrl = new URL("student details.html", window.location.href);
+  detailsUrl.searchParams.set("email", String(user.email || ""));
+  viewLink.href = detailsUrl.href;
+  viewLink.setAttribute("aria-label", `View ${name}'s details`);
 
   const avatar = row.querySelector(".registration-avatar");
   if (typeof user.profilePhoto === "string" && profilePhotoPattern.test(user.profilePhoto)) {

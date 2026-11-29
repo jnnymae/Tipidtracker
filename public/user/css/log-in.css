@@ -350,3 +350,95 @@ body {
 
 }
 
+/* Stack the branding and login form on phones and small tablets. */
+@media (max-width: 850px) {
+    body {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 560px;
+        min-height: 0;
+        margin: 0 auto;
+        padding: 22px;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 20px;
+        border-radius: 22px;
+    }
+
+    .left-section,
+    .right-section {
+        width: 100%;
+    }
+
+    .webname-header {
+        gap: 4px;
+    }
+
+    .logo-icon {
+        width: 86px;
+        height: 66px;
+        margin-right: -24px;
+    }
+
+    .webname-title {
+        font-size: 24px;
+    }
+
+    .webname-subtitle {
+        font-size: 12px;
+    }
+
+    .welcome-title {
+        font-size: 21px;
+    }
+
+    .illustration-wrapper {
+        max-width: 260px;
+        margin: 12px auto;
+    }
+
+    .feature-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 14px;
+        font-size: 12px;
+    }
+
+    .login-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 10px;
+    }
+
+    .login-container {
+        padding: 16px;
+        gap: 14px;
+        border-radius: 18px;
+    }
+
+    .login-card {
+        padding: 18px 16px;
+        border-radius: 16px;
+    }
+
+    .form-options {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .remember-me,
+    .forgot-pass {
+        font-size: 12px;
+    }
+}
+

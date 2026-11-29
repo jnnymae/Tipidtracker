@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/reset-email.php';
 header('Content-Type: application/json; charset=utf-8');
 
 function userResetRespond(int $status, array $data): never
@@ -32,23 +33,27 @@ $action = $input['action'] ?? '';
 try {
     $pdo = getDatabaseConnection();
     if ($action === 'request') {
+        if (!resetEmailIsEnabled($pdo) || !resetEmailIsConfigured() || !function_exists('curl_init')) {
+            userResetRespond(503, ['message' => 'Password reset email is unavailable. Ask the administrator to configure and enable email delivery.']);
+        }
         $email = strtolower(trim((string) ($input['email'] ?? '')));
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             userResetRespond(422, ['message' => 'Enter a valid email address.']);
         }
-        $find = $pdo->prepare("SELECT id FROM accounts WHERE email = ? AND role = 'user' AND status = 'active'");
+        $find = $pdo->prepare("SELECT id, full_name FROM accounts WHERE email = ? AND role = 'user' AND status = 'active'");
         $find->execute([$email]);
-        $accountId = $find->fetchColumn();
-        if (!$accountId) {
-            userResetRespond(404, ['message' => 'No active user account was found for this email.']);
-        }
+        $account = $find->fetch();
+        if (!$account) userResetRespond(200, ['message' => 'If that active account exists, a password reset email has been sent.']);
         $token = bin2hex(random_bytes(32));
         $save = $pdo->prepare('UPDATE accounts SET password_reset_token_hash = ?, password_reset_expires_at = DATE_ADD(NOW(), INTERVAL 30 MINUTE) WHERE id = ?');
-        $save->execute([hash('sha256', $token), $accountId]);
-        userResetRespond(200, [
-            'message' => 'Demo confirmation link created. Open the link below to continue.',
-            'token' => $token,
-        ]);
+        $save->execute([hash('sha256', $token), $account['id']]);
+        $url = resetEmailPageUrl('/TipidTracker%20(user)/forgot%20pass.html', $token);
+        if (!sendPasswordResetEmail($email, (string) $account['full_name'], $url)) {
+            $clear = $pdo->prepare('UPDATE accounts SET password_reset_token_hash = NULL, password_reset_expires_at = NULL WHERE id = ?');
+            $clear->execute([$account['id']]);
+            userResetRespond(502, ['message' => 'Could not send the reset email. Check Resend configuration and try again.']);
+        }
+        userResetRespond(200, ['message' => 'If that active account exists, a password reset email has been sent.']);
     }
 
     $token = (string) ($input['token'] ?? '');
