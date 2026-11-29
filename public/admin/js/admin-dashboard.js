@@ -252,7 +252,7 @@ function createRegistrationRow(user) {
   `;
 
   const viewLink = row.querySelector(".view-student");
-  const detailsUrl = new URL("student details.html", window.location.href);
+  const detailsUrl = new URL("student-details.html", window.location.href);
   detailsUrl.searchParams.set("email", String(user.email || ""));
   viewLink.href = detailsUrl.href;
   viewLink.setAttribute("aria-label", `View ${name}'s details`);
