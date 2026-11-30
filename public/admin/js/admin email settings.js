@@ -25,7 +25,7 @@ fetch("../api/admin-email-settings.php", { credentials: "same-origin" })
     emailToggle.disabled = !data.configured;
     showEmailStatus(data.configured
       ? (data.enabled ? "Password reset emails are enabled." : "Password reset emails are disabled.")
-      : "Configure RESET_KEY and RESEND_FROM_EMAIL on the server before enabling email delivery.");
+      : "Configure RESEND_API_KEY and RESEND_FROM_EMAIL on the server before enabling email delivery.");
   })
   .catch((error) => showEmailStatus(error.message, "error"));
 

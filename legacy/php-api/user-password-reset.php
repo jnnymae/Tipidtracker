@@ -47,7 +47,7 @@ try {
         $token = bin2hex(random_bytes(32));
         $save = $pdo->prepare('UPDATE accounts SET password_reset_token_hash = ?, password_reset_expires_at = DATE_ADD(NOW(), INTERVAL 30 MINUTE) WHERE id = ?');
         $save->execute([hash('sha256', $token), $account['id']]);
-        $url = resetEmailPageUrl('/TipidTracker%20(user)/forgot%20pass.html', $token);
+        $url = resetEmailPageUrl('/public/user/forgot-pass.html', $token);
         if (!sendPasswordResetEmail($email, (string) $account['full_name'], $url)) {
             $clear = $pdo->prepare('UPDATE accounts SET password_reset_token_hash = NULL, password_reset_expires_at = NULL WHERE id = ?');
             $clear->execute([$account['id']]);
